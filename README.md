@@ -5,7 +5,7 @@ It exists to show the loop on a real repository, not to be a good website:
 a sentence in the specdesk chat becomes a spec, spec-forge builds it on a `task/NNN` branch, a reviewer model checks it,
 and the change is merged in the Git tab.
 
-![The specdesk Spec chat: a sentence and a screenshot on the left, the approved spec on the right](docs/img/specdesk-chat.png)
+![The specdesk Spec chat: a sentence and a screenshot on the left, the approved spec on the right](Docs/img/specdesk-chat.png)
 
 Everything that happened is kept in this repository so you can follow it:
 
