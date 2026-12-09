@@ -28,18 +28,18 @@ test("2: one h1 inside main, Primary and Secondary action", () => {
   assert.ok(hasText(main, "Primary action") && hasText(main, "Secondary action"));
 });
 
-test("3: gallery has h2, 4 slides, anchors that resolve, no img or script", () => {
+test("3: gallery has h2, 4 slides, buttons, only the carousel script, no img", () => {
   const g = section("gallery");
   assert.match(g, /<h2[\s>]/);
-  assert.strictEqual(count(/class="slide"/g, g), 4);
-  const targets = [...g.matchAll(/href="#(slide-\d)"/g)].map((m) => m[1]);
-  assert.ok(targets.length >= 6, "prev, next and 4 dots");
-  assert.strictEqual(count(/<a class="arrow arrow-(prev|next)"/g, g), 2);
-  assert.strictEqual(count(/<p class="dots">[\s\S]*<\/p>/g, g), 1);
-  assert.strictEqual(count(/href="#slide-\d"/g, g.match(/<p class="dots">[\s\S]*?<\/p>/)[0]), 4);
-  for (const t of targets) assert.ok(html.includes(`id="${t}"`), `missing id ${t}`);
+  assert.strictEqual(count(/class="slide(?: is-active)?"/g, g), 4);
+  assert.strictEqual(count(/<button type="button" class="arrow arrow-(prev|next)"/g, g), 2);
+  const dots = g.match(/<div class="dots">[\s\S]*?<\/div>/)[0];
+  assert.strictEqual(count(/<button type="button" aria-label="Slide \d"/g, dots), 4);
+  assert.strictEqual(count(/<button type="button" class="pause"/g, dots), 1);
   assert.doesNotMatch(html, /<img[\s>]/i);
-  assert.doesNotMatch(html, /<script[\s>]/i);
+  const scripts = html.match(/<script[\s\S]*?<\/script>/gi) || [];
+  assert.strictEqual(scripts.length, 1);
+  assert.match(scripts[0], /^<script\b[^>]*\bsrc="js\/carousel\.js"[^>]*>\s*<\/script>$/);
 });
 
 test("4: features has h2 and 3 cards with h3, p, Learn more", () => {
@@ -96,6 +96,8 @@ test("10: 3-column cards, one column at max-width 600px, narrow media query", ()
   }
 });
 
-test("11: gallery strip scrolls inside its own box with scroll-snap", () => {
-  assert.match(css, /\.strip\s*{[^}]*overflow-x:\s*auto[^}]*scroll-snap-type/);
+test("11: strip no longer scroll-snaps; reduced-motion block exists", () => {
+  const strip = css.match(/\.strip\s*{[^}]*}/)[0];
+  assert.doesNotMatch(strip, /overflow-x:\s*auto[^}]*scroll-snap-type|scroll-snap-type[^}]*overflow-x:\s*auto/);
+  assert.match(css, /@media \(prefers-reduced-motion:\s*reduce\)\s*{[^}]*transition:\s*none/);
 });
