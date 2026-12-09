@@ -62,3 +62,6 @@ The `#gallery` section in `index.html` is currently a CSS scroll-snap strip with
   - hover pause and resume
   - arrow keys
   - the reduced-motion start state
+
+## Feedback after the last run
+Task 001 is merged now, rebase on main
