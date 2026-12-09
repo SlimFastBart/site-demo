@@ -34,7 +34,7 @@ The fix was to merge 001 and rerun. Lesson: tasks that build on each other must 
 
 ## Run specdesk on this repo
 
-specdesk is installed in this repository as `spec-desk/`. Windows is what it was built and tested on.
+Both tools are inside this repository: specdesk (the chat that writes the specs) as `spec-desk/` and spec-forge (the agent that builds them) as `spec-forge/`. Cloning this one repository is enough. Windows is what it was built and tested on.
 
 You need:
 
@@ -43,14 +43,12 @@ You need:
 - The .NET 9 SDK, for the desktop client.
 - A signed-in [Claude Code](https://claude.com/claude-code) command line tool (`claude`). specdesk and spec-forge reach the model only through it,
   on your own account. There is no API key, and every run uses your own usage.
-- A clone of [spec-forge](https://github.com/SlimFastBart/spec-forge) next to this folder.
 
 Steps:
 
-1. Clone both repositories into the same parent folder:
+1. Clone the repository:
 
        git clone https://github.com/SlimFastBart/site-demo.git
-       git clone https://github.com/SlimFastBart/spec-forge.git
 
 2. Run `start.bat` in `site-demo`. It starts the spec-forge agent (a minimised window, close it to stop the agent), the specdesk server at
    `http://127.0.0.1:8731` and the desktop client. The first start builds the client, which takes about a minute.
@@ -73,5 +71,5 @@ To use specdesk on another project, copy the `spec-desk/` folder into that repos
 - Open `index.html` in a browser.
 - `npm test` runs the page, carousel and interaction tests (Node's built-in test runner).
 
-The tools that did the work have their own repositories: [spec-forge](https://github.com/SlimFastBart/spec-forge) (the agent that builds, tests and reviews each spec)
+The two tools also live in their own repositories: [spec-forge](https://github.com/SlimFastBart/spec-forge) (the agent that builds, tests and reviews each spec)
 and [specdesk](https://github.com/SlimFastBart/specdesk) (the chat that writes the specs).

@@ -8,5 +8,6 @@ A small static website: plain HTML and CSS, no framework, no build step, no depe
 - Use the existing colour and spacing variables in `css/style.css`; do not hard-code colours in new rules.
 - Layout must work from 360 px wide to a wide desktop screen. No horizontal scrolling on a phone.
 - Images from a spec's screenshot are references to look at, not files to copy into the site.
-- Do not touch `spec-desk/` (the tool that writes the specs) or `Docs/Tasks/`.
+- Do not touch `spec-desk/` (the tool that writes the specs), `spec-forge/` (the agent) or `Docs/Tasks/`.
+
 
