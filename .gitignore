@@ -1,9 +1,5 @@
 ﻿node_modules/
 .spec-forge/
 Docs/Reports/*.log
-spec-desk/.venv/
-spec-desk/desktop/bin/
-spec-desk/desktop/obj/
-spec-desk/panel/node_modules/
 __pycache__/
 Docs/Reports/jobbase-*.txt
