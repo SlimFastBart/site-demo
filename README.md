@@ -10,7 +10,7 @@ Everything that happened is kept in this repository so you can follow it:
 | Where | What |
 |---|---|
 | `Docs/Chats/` | The specdesk conversations, one file per chat, with the draft spec each one produced |
-| `specdesk-data/` | The same conversations as stored by specdesk (SQLite) and the screenshot that was pasted into chat 1 |
+| `spec-desk/data/` | The same conversations as stored by specdesk (SQLite) and the screenshot that was pasted into chat 1 |
 | `Docs/Tasks/` | The specs that were queued |
 | `Docs/Reports/` | One report per task: verdict, timings, changed files, review |
 | `git log --graph` | One `task/NNN` branch per spec, then a merge commit |
@@ -34,8 +34,9 @@ The fix was to merge 001 and rerun. Lesson: tasks that build on each other must 
 
 - Open `index.html` in a browser.
 - `npm test` runs the page, carousel and interaction tests (Node's built-in test runner).
-- `start.bat` starts the spec-forge watcher and the specdesk server and client for this project. It needs clones of the two tools (set `SPEC_FORGE_DIR` and `SPECDESK_DIR` if they are not next to this folder) and keeps the chats in `specdesk-data/`.
+- `start.bat` starts the spec-forge watcher and the specdesk server and client for this project. It needs a clone of spec-forge next to this folder (or set `SPEC_FORGE_DIR`).
 - `spec-forge.json` tells spec-forge how to verify a change (`npm test`).
 
-The tools that did the work live in their own repositories: [spec-forge](https://github.com/SlimFastBart/spec-forge) (the agent that builds, tests and reviews) and [specdesk](https://github.com/SlimFastBart/specdesk) (the chat that writes the specs).
+Two tools did the work. [specdesk](https://github.com/SlimFastBart/specdesk) is the chat that writes the specs: it is installed in this repository as `spec-desk/`, so to use it on your own project you clone the repo and copy that folder in. [spec-forge](https://github.com/SlimFastBart/spec-forge) is the agent that builds, tests and reviews each spec.
+
 
